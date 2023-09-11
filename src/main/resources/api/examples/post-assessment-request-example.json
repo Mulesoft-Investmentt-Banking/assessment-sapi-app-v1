@@ -1,0 +1,20 @@
+ {
+            "recordAssessmentRequest" : {
+               "userDetails": {
+                   "userId":"Reg1001",
+                    "name" :"Sameer"
+               },
+                 "assessmentDetails" :
+               [
+            {
+            "question":"What Is an Investment Objective",
+            "answer":"Option1"
+            },
+            {
+            "question":"What Is an Investment Objective",
+            "answer":"Option1"
+            }
+      ],
+      "submissionDateTime":"21-08-2023T19:00:00"
+   }
+}
