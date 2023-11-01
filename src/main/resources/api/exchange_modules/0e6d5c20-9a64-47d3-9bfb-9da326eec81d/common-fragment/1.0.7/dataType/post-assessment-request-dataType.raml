@@ -1,0 +1,37 @@
+#%RAML 1.0 DataType
+
+        type: object
+        properties:
+          recordAssessmentRequest:
+            required: true
+            type: object
+            properties:
+              userDetails:
+                required: true
+                type: object
+                properties:
+                  userId:
+                    required: true
+                    type: string
+                    example: "Reg1001"
+                  name:
+                    required: true
+                    type: string
+                    example: "Sameer"
+              assessmentDetails:
+                required: true
+                type: array
+                items:
+                  properties:
+                    question:
+                     required: true
+                     type: string
+                     example: "Whats is Investment Objective"
+                    answer:
+                      required: true
+                      type: string
+                      example: "option 1"
+              submissionDateTime:
+                required: true
+                type: string
+                example: "21-08-2023T19:00:00"

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:salesforce="http://www.mulesoft.org/schema/mule/salesforce"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/salesforce http://www.mulesoft.org/schema/mule/salesforce/current/mule-salesforce.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<sub-flow name="get-assessment-details" doc:id="2338d01f-98f2-4955-8204-a4d350f8b5c6" >
+		<logger level="INFO" doc:name="Request SFDC Logger" doc:id="84be6e28-f691-41fe-9d2a-e9fafcff100f" message="#[%dw 2.0&#10;output application/json indent = false&#10;---&#10;{&#10;   TimeStamp: now(),&#10;   transactionId: vars.requestMessage.headers.'x-fms-transaction-Id',&#10;   Name: app.name,&#10;   FlowName: flow.name,&#10;   BusinessProcess:&quot;Bi Directional data movement&quot;,&#10;   Category: &quot;Bi_direction&quot;,&#10;   OriginatingApplication: &quot;Process API&quot;,&#10;   DestinationApplication: &quot;SFDC&quot;,&#10;   CustomerId: &quot;N/A&quot;,&#10;   processingTime: now() - vars.requestTime,&#10;   txnState: &quot;Request SFDC&quot;&#10;}]" />
+		<salesforce:query doc:name="Query to Get Assessment Details" doc:id="9bef2146-4518-43f3-afda-b952a765ff66" config-ref="Salesforce_Config">
+			<salesforce:salesforce-query><![CDATA[select Name, question__c, option1__c, option2__c, option3__c, option4__c, answer__c from AssessmentDetails__c
+
+]]></salesforce:salesforce-query>
+		</salesforce:query>
+		<logger level="INFO" doc:name="Response SFDC Logger" doc:id="c5efcec4-39d7-440d-8cda-888804cb3204" message="#[%dw 2.0&#10;output application/json indent = false&#10;---&#10;{&#10;   TimeStamp: now(),&#10;   transactionId: vars.requestMessage.headers.'x-fms-transaction-Id',&#10;   Name: app.name,&#10;   FlowName: flow.name,&#10;   BusinessProcess:&quot;Bi Directional data movement&quot;,&#10;   Category: &quot;Bi_direction&quot;,&#10;   OriginatingApplication: &quot;Process API&quot;,&#10;   DestinationApplication: &quot;SFDC&quot;,&#10;   CustomerId: &quot;N/A&quot;,&#10;   processingTime: now() - vars.requestTime,&#10;   txnState: &quot;Response SFDC&quot;&#10;}]" />
+		<ee:transform doc:name="GET Detail Resoponse Transform Message" doc:id="458368e8-8995-4786-8cd1-d4d076d65a37">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"retrieveAssessmentResponse": payload map((item,index)->{
+		"question": item.question__c,
+		"answer": [
+			{
+				"option": item.option1__c
+			},
+			{
+				"option": item.option2__c
+			},
+			{
+				"option": item.option3__c
+			},
+			{
+				"option": item.option4__c
+			}
+		]
+	})
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</sub-flow>
+</mule>

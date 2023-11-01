@@ -1,0 +1,53 @@
+#%RAML 1.0
+title: assessment-sapi-raml
+description: This Raml is for assessment sapi API
+version: 1.0.0
+protocols:
+  - HTTP
+  - HTTPS
+
+traits: 
+  common-headers: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/trait/common-headers-trait.raml
+  common-error-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/trait/common-error-response-trait.raml
+
+types:
+  get-assessment-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/get-assessment-response-dataType.raml
+  post-assessment-request: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/post-assessment-request-dataType.raml
+  post-assessment-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/post-assessment-response-dataType.raml
+
+
+/assessments:
+  description: This resource is used for assessment to check fund eligibility and submit fund eligibility assessment
+  get:
+    description: This API will retrieve set of questions and answers from salesforce system
+    is:
+      - common-headers
+      - common-error-response
+    responses:
+       200:
+         body:
+           application/json:
+            type: get-assessment-response
+            example: !include /examples/get-assessment-response-example.json    
+  post:
+    description: This API will submit assessment report to salesforce system.
+    is:
+      - common-headers
+      - common-error-response
+    body:
+      application/json:
+        type: post-assessment-request
+        example: !include /examples/post-assessment-request-example.json
+    responses:
+      201:
+        body:
+         application/json:
+            type: post-assessment-response
+            example:
+              {
+                "recordAssessmentResponse": {
+                  "eventInstanceId": "123456789-hfshkgkas-fafkajhjk-987651",
+                  "status": "success"
+                }
+              }
+      
