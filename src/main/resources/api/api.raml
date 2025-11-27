@@ -1,53 +1,41 @@
 #%RAML 1.0
-title: assessment-sapi-raml
-description: This Raml is for assessment sapi API
+title: assessment-sapi.raml
+description: This raml is for assessment sapi API.
 version: 1.0.0
 protocols:
   - HTTP
   - HTTPS
-
-traits: 
-  common-headers: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/trait/common-headers-trait.raml
-  common-error-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/trait/common-error-response-trait.raml
-
-types:
-  get-assessment-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/get-assessment-response-dataType.raml
-  post-assessment-request: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/post-assessment-request-dataType.raml
-  post-assessment-response: !include /exchange_modules/0e6d5c20-9a64-47d3-9bfb-9da326eec81d/common-fragment/1.0.7/dataType/post-assessment-response-dataType.raml
-
+uses:
+  my-lib: /exchange_modules/08f5ac9e-9d84-4b02-9e29-94c0e228926c/common-fragment/1.0.4/common-library-fragment.raml
 
 /assessments:
-  description: This resource is used for assessment to check fund eligibility and submit fund eligibility assessment
+  description: This resource is used to check and submit fund eligibility assessment.
   get:
-    description: This API will retrieve set of questions and answers from salesforce system
+    description: This API will retrieve set og questions and answers from salesforce system.
     is:
-      - common-headers
-      - common-error-response
+      -  my-lib.common-headers
+      -  my-lib.common-error-response
     responses:
-       200:
-         body:
-           application/json:
-            type: get-assessment-response
-            example: !include /examples/get-assessment-response-example.json    
+      200:
+        body:
+          application/json:
+            type:  my-lib.get-assessment-response
+            example: !include /example/get-assessment-response-example.json
+         
   post:
     description: This API will submit assessment report to salesforce system.
     is:
-      - common-headers
-      - common-error-response
+      -  my-lib.common-headers
+      -  my-lib.common-error-response
     body:
       application/json:
-        type: post-assessment-request
-        example: !include /examples/post-assessment-request-example.json
+        type:  my-lib.post-assessment-request
+        example: !include /example/post-assessment-request-example.json
+        
+
     responses:
       201:
         body:
-         application/json:
-            type: post-assessment-response
-            example:
-              {
-                "recordAssessmentResponse": {
-                  "eventInstanceId": "123456789-hfshkgkas-fafkajhjk-987651",
-                  "status": "success"
-                }
-              }
-      
+          apllication/json:
+            type:   my-lib.post-assessment-response
+            example: !include  /example/post-assessment-response-example.json        

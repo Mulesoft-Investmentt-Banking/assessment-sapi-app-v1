@@ -1,0 +1,9 @@
+{
+                "msg": "failed operation",
+                "code": 401,
+                "eventId": "123456789-njjkjfnfi-bdermkswi-123456",
+                "error":
+                  {
+                    "type": "Un_Authorized",
+                    "title": "UnAuthorized",
+                    "details": "The Request is not Authorized"}}

@@ -1,0 +1,9 @@
+{
+                "msg": "failed operation",
+                "code": 400,
+                "eventId": "123456789-njjkjfnfi-bdermkswi-123456",
+                "error":
+                  {
+                    "type": "BAD_REQUEST",
+                    "title": "Invalid Request",
+                    "details": "The input contains invalid data"}}
